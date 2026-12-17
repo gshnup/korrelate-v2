@@ -375,3 +375,98 @@ def test_postgres_e2e_app_lifecycle_and_metrics(tmp_path: Path) -> None:
         recovered = client.get("/readyz")
         assert recovered.status_code == 200
         assert recovered.json()["db_ok"] is True
+
+
+def test_postgres_restricted_runtime_role_startup_and_workload() -> None:
+    """Verify runtime startup and CRUD succeed without CREATE on schema public."""
+    from urllib.parse import urlparse, urlunparse
+
+    import psycopg
+    from psycopg import sql
+
+    owner_store = PostgresStore(TEST_PG_DSN)
+    owner_store.initialize()
+    _reset_pg_tables(owner_store)
+    owner_store.close()
+
+    parsed = urlparse(TEST_PG_DSN)
+    db_name = parsed.path.lstrip("/") or "korrelate"
+    role = "korrelate_ci_runtime"
+    pw = "RtCI_Pass_2026_Secure!"
+    port_part = f":{parsed.port}" if parsed.port else ""
+    rt_dsn = urlunparse(parsed._replace(netloc=f"{role}:{pw}@{parsed.hostname}{port_part}"))
+
+    app_tables = (
+        "incidents",
+        "alert_events",
+        "telemetry_snapshots",
+        "diagnoses",
+        "remediation_decisions",
+        "approvals",
+        "remediation_executions",
+        "verification_results",
+        "audit_events",
+        "job_queue",
+        "system_state",
+        "revoked_tokens",
+    )
+    app_seqs = ("alert_events_id_seq", "telemetry_snapshots_id_seq", "audit_events_id_seq")
+
+    with psycopg.connect(TEST_PG_DSN, autocommit=True) as conn, conn.cursor() as cur:
+        cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (role,))
+        if cur.fetchone() is not None:
+            cur.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(role)))
+            cur.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(role)))
+        cur.execute(
+            sql.SQL(
+                "CREATE ROLE {} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD {}"
+            ).format(sql.Identifier(role), sql.Literal(pw))
+        )
+        cur.execute(
+            sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
+                sql.Identifier(db_name), sql.Identifier(role)
+            )
+        )
+        cur.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(sql.Identifier(role)))
+        cur.execute(sql.SQL("REVOKE CREATE ON SCHEMA public FROM {}").format(sql.Identifier(role)))
+        cur.execute(
+            sql.SQL("GRANT SELECT ON TABLE public.schema_migrations TO {}").format(
+                sql.Identifier(role)
+            )
+        )
+        for tbl in app_tables:
+            cur.execute(
+                sql.SQL("GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.{} TO {}").format(
+                    sql.Identifier(tbl), sql.Identifier(role)
+                )
+            )
+        for seq in app_seqs:
+            cur.execute(
+                sql.SQL("GRANT USAGE, SELECT ON SEQUENCE public.{} TO {}").format(
+                    sql.Identifier(seq), sql.Identifier(role)
+                )
+            )
+
+    rt_store = PostgresStore(rt_dsn, min_size=1, max_size=2, connect_timeout=10)
+    try:
+        rt_store.initialize()
+        assert rt_store.check_health() is True
+        inc_id, outcome, enqueued = rt_store.ingest_firing_alert(_mk_alert("RuntimeRole"), 300)
+        assert outcome == "accepted"
+        assert enqueued is True
+        job = rt_store.claim_next_job("rt-role-w", 60)
+        assert job is not None
+        rt_store.complete_job(job.job_id)
+        assert rt_store.get_incident_detail(inc_id) is not None
+        assert rt_store.verify_audit_chain() is True
+        with (
+            pytest.raises(psycopg.errors.InsufficientPrivilege),
+            rt_store.pool.connection() as rconn,
+            rconn.cursor() as rcur,
+        ):
+            rcur.execute("CREATE TABLE public.should_fail (id int)")
+    finally:
+        rt_store.close()
+        with psycopg.connect(TEST_PG_DSN, autocommit=True) as conn, conn.cursor() as cur:
+            cur.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(role)))
+            cur.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(role)))

@@ -35,6 +35,8 @@ from incident_platform.security import (
 )
 from incident_platform.storage.backup import create_sqlite_backup, restore_sqlite_backup
 from incident_platform.storage.migrations import (
+    apply_postgres_migrations,
+    get_postgres_applied_migrations,
     get_sqlite_applied_migrations,
     rollback_sqlite_migration,
 )
@@ -590,3 +592,70 @@ def test_sqlite_tampered_restore_preserves_existing_database(tmp_path: Path) -> 
         assert verify_live.verify_audit_chain() is True
     finally:
         verify_live.close()
+
+
+def test_apply_postgres_migrations_skips_ddl_when_up_to_date() -> None:
+    """Up-to-date PostgreSQL startup must perform zero DDL for least-privilege runtime roles."""
+    from typing import Any
+
+    class _FakeCursor:
+        def __init__(self, applied: list[str], table_exists: bool) -> None:
+            self.applied = applied
+            self.table_exists = table_exists
+            self.statements: list[str] = []
+            self._last_mode = ""
+
+        def __enter__(self) -> _FakeCursor:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            return None
+
+        def execute(self, sql: str, params: Any = None) -> None:
+            norm = " ".join(sql.split())
+            self.statements.append(norm)
+            if norm.startswith("SELECT to_regclass"):
+                self._last_mode = "regclass"
+            elif norm.startswith("SELECT version FROM schema_migrations"):
+                self._last_mode = "versions"
+            else:
+                self._last_mode = "other"
+
+        def fetchone(self) -> Any:
+            if self._last_mode == "regclass":
+                return ("schema_migrations",) if self.table_exists else (None,)
+            return None
+
+        def fetchall(self) -> list[tuple[str]]:
+            if self._last_mode == "versions":
+                return [(v,) for v in self.applied]
+            return []
+
+    class _FakeConn:
+        def __init__(self, applied: list[str], table_exists: bool) -> None:
+            self.cur = _FakeCursor(applied, table_exists)
+
+        def cursor(self) -> _FakeCursor:
+            return self.cur
+
+    # Steady-state DB with 001 + 002 already applied: zero CREATE/ALTER/INSERT executed
+    conn_ready = _FakeConn(applied=["001", "002"], table_exists=True)
+    assert get_postgres_applied_migrations(conn_ready) == ["001", "002"]
+    assert apply_postgres_migrations(conn_ready) == []
+    assert not any(
+        s.startswith(("CREATE ", "ALTER ", "INSERT ", "DROP ")) for s in conn_ready.cur.statements
+    )
+
+    # Fresh uninitialized DB: get_postgres_applied_migrations stays read-only,
+    # while apply_postgres_migrations creates schema_migrations and applies 001 + 002
+    conn_fresh_status = _FakeConn(applied=[], table_exists=False)
+    assert get_postgres_applied_migrations(conn_fresh_status) == []
+    assert not any(
+        s.startswith(("CREATE ", "ALTER ", "INSERT ")) for s in conn_fresh_status.cur.statements
+    )
+
+    conn_fresh_apply = _FakeConn(applied=[], table_exists=False)
+    assert apply_postgres_migrations(conn_fresh_apply) == ["001", "002"]
+    assert any(
+        "CREATE TABLE IF NOT EXISTS schema_migrations" in s for s in conn_fresh_apply.cur.statements
+    )

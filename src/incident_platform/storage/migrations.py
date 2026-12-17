@@ -542,12 +542,25 @@ def _row_version(row: Any) -> str:
     return str(row["version"]) if isinstance(row, dict) else str(row[0])
 
 
+def _postgres_table_exists(cur: Any, table_name: str) -> bool:
+    cur.execute("SELECT to_regclass(%s) AS reg", (table_name,))
+    row = cur.fetchone()
+    val = row["reg"] if isinstance(row, dict) else (row[0] if row else None)
+    return val is not None
+
+
 def apply_postgres_migrations(conn: Any) -> list[str]:
     """Apply pending schema migrations idempotently to a psycopg connection."""
     with conn.cursor() as cur:
-        cur.execute(MIGRATION_TABLE_SQL)
-        cur.execute("SELECT version FROM schema_migrations ORDER BY version")
-        applied = {_row_version(r) for r in cur.fetchall()}
+        if _postgres_table_exists(cur, "schema_migrations"):
+            cur.execute("SELECT version FROM schema_migrations ORDER BY version")
+            applied = {_row_version(r) for r in cur.fetchall()}
+            if all(spec.version in applied for spec in MIGRATIONS):
+                return []
+        else:
+            cur.execute(MIGRATION_TABLE_SQL)
+            applied = set()
+
         newly_applied: list[str] = []
         now_iso = to_iso(utc_now())
         for spec in MIGRATIONS:
@@ -591,7 +604,8 @@ def get_sqlite_applied_migrations(conn: sqlite3.Connection) -> list[str]:
 
 def get_postgres_applied_migrations(conn: Any) -> list[str]:
     with conn.cursor() as cur:
-        cur.execute(MIGRATION_TABLE_SQL)
+        if not _postgres_table_exists(cur, "schema_migrations"):
+            return []
         cur.execute("SELECT version FROM schema_migrations ORDER BY version")
         return [_row_version(r) for r in cur.fetchall()]
 
