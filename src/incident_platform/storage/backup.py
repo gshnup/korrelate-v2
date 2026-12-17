@@ -88,7 +88,7 @@ def create_sqlite_backup(
     size_bytes = dest_path.stat().st_size
     manifest_path = dest_path.with_suffix(dest_path.suffix + ".manifest.json")
     manifest = {
-        "product": "OpsWeft",
+        "product": "Korrelate 2.0",
         "backend": "sqlite",
         "created_at": to_iso(utc_now()),
         "artifact": dest_path.name,
@@ -238,7 +238,7 @@ def create_postgres_backup(
         raise RuntimeError("Source PostgreSQL health or audit-chain check failed before backup")
 
     snapshot: dict[str, Any] = {
-        "product": "OpsWeft",
+        "product": "Korrelate 2.0",
         "backend": "postgres",
         "schema_version": MIGRATIONS[-1].version,
         "exported_at": to_iso(utc_now()),
@@ -266,7 +266,7 @@ def create_postgres_backup(
     size_bytes = dest_path.stat().st_size
     manifest_path = dest_path.with_suffix(dest_path.suffix + ".manifest.json")
     manifest = {
-        "product": "OpsWeft",
+        "product": "Korrelate 2.0",
         "backend": "postgres",
         "created_at": snapshot["exported_at"],
         "artifact": dest_path.name,
@@ -382,7 +382,7 @@ def create_backup_for_store(
 
 
 def _cli() -> int:
-    parser = argparse.ArgumentParser(description="OpsWeft backup & restore CLI")
+    parser = argparse.ArgumentParser(description="Korrelate 2.0 backup & restore CLI")
     parser.add_argument("action", choices=["backup", "restore"])
     parser.add_argument("--backend", choices=["sqlite", "postgres"], default=None)
     parser.add_argument("--sqlite-path", type=Path, default=None)

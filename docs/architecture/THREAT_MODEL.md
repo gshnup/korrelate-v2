@@ -1,4 +1,4 @@
-# OpsWeft — Production Threat Model
+# Korrelate 2.0 — Production Threat Model
 
 **Scope:** Control Plane (`incident_platform` FastAPI + Worker Pool), Persistence (`PostgreSQL` / `SQLite`), Operator Console (`/console`), Observability Integrations (`Prometheus`, `Loki`, `Alertmanager`), Optional LLM (`Ollama`), Remediation (`Ansible` + Target SSH), and Software Supply Chain.  
 **Last Reviewed:** 2026-12-10 (`main`)
@@ -13,7 +13,7 @@
               ▼
 [Alertmanager] ──(Bearer `WEBHOOK_AUTH_TOKEN`, alerts:ingest)──► [TLS Ingress / Trusted Proxy]
                                                                           │
-[Operators]    ──(HTTPS + RBAC Bearer Token + Origin check)──────────────►├─► [OpsWeft Control Plane]
+[Operators]    ──(HTTPS + RBAC Bearer Token + Origin check)──────────────►├─► [Korrelate 2.0 Control Plane]
                                                                           │         │
                                                                     [SQLite / Postgres] (ACID + SHA-256 Audit Chain)
                                                                           │

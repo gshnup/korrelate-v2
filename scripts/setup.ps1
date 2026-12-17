@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Safe, idempotent local setup for OpsWeft (Docker Compose + local secrets).
+    Safe, idempotent local setup for Korrelate 2.0 (Docker Compose + local secrets).
 .DESCRIPTION
     Verifies required CLI tooling and Docker daemon availability, copies .env.example
     to .env only when absent, generates missing development secrets without printing or
@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $RepoRoot
 try {
-    Write-Host "=== OpsWeft Local Setup ===" -ForegroundColor Cyan
+    Write-Host "=== Korrelate 2.0 Local Setup ===" -ForegroundColor Cyan
 
     # 1. Check required tooling
     foreach ($cmd in @("docker", "python")) {

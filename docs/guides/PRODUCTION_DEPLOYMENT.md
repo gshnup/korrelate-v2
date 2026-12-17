@@ -1,6 +1,6 @@
-# OpsWeft Production Deployment Guide
+# Korrelate 2.0 Production Deployment Guide
 
-This document defines the production deployment architecture, configuration contract, secret management, Kubernetes Helm deployment profile, and upgrade steps for **OpsWeft** (`incident_platform`).
+This document defines the production deployment architecture, configuration contract, secret management, Kubernetes Helm deployment profile, and upgrade steps for **Korrelate 2.0** (`incident_platform`).
 
 > **Scope Distinction:** Local development and single-node Docker Compose demos use SQLite WAL (`infra/docker-compose.yml`). Multi-replica Kubernetes deployments use PostgreSQL (`STORAGE_BACKEND=postgres`). **Genuine database high availability requires an external managed Multi-AZ PostgreSQL service** (e.g., Amazon RDS PostgreSQL Multi-AZ defined in `infra/terraform/rds.tf` with synchronous standby replication and automatic failover); the optional single-instance chart `postgresql-0` StatefulSet (`replicas: 1`) provides PersistentVolume durability across pod restarts for local `kind` validation only, **not** database replication or automatic failover.
 
@@ -111,7 +111,7 @@ python -m incident_platform.storage.migrations migrate --backend postgres --data
    helm upgrade --install opsweft infra/k8s/charts/incident-platform \
      -n incident-platform \
      -f infra/k8s/charts/incident-platform/values-prod.yaml \
-     --set image.repository=<registry>/opsweft \
+     --set image.repository=ghcr.io/gshnup/korrelate-v2 \
      --set image.tag=<release-tag>
    kubectl -n incident-platform rollout status deployment/opsweft-incident-platform --timeout=180s
    ```

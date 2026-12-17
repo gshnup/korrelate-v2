@@ -1,24 +1,28 @@
-# OpsWeft Brand Identity & Usage Standard
+# Korrelate 2.0 Brand Identity & Usage Standard
 
 ## 1. Product Identity
 
-- **Official Product Name:** `OpsWeft` *(strict ASCII spelling)*
+- **Official Product Name:** `Korrelate 2.0`
 - **Descriptor:** Incident Intelligence & Verified Remediation Platform
-- **Tagline:** Signals in. Verified recovery out.
+- **Tagline:** From alert to verified recovery.
 - **Core Operational Lifecycle:**
-  `OBSERVE -> DETECT -> CORRELATE -> INVESTIGATE -> DECIDE -> APPROVE -> REMEDIATE -> VERIFY -> REPORT`
-- **Target Public Repository:** `https://github.com/gshnup/opsweft` *(not yet created/pushed; namespace checked offline on 2026-12-09)*
-- **Internal Package Compatibility:** The Python distribution package (`incident-platform`), import path (`incident_platform`), SQLite tables, API routes (`/api/v1/*`), and Prometheus metric identifiers (`incident_*`) remain unchanged to preserve compatibility and audit continuity.
+  `OBSERVE -> DETECT -> CORRELATE -> INVESTIGATE -> DECIDE -> APPROVE -> REMEDIATE -> VERIFY -> AUDIT`
+- **Public GitHub Repository:** `https://github.com/gshnup/korrelate-v2` *(renamed in-place from former intermediate working repository `gshnup/opsweft`)*
+- **Origin Repositories:** [`gshnup/korrelate`](https://github.com/gshnup/korrelate) and [`gshnup/autonomous-incident-remediation-loop`](https://github.com/gshnup/autonomous-incident-remediation-loop)
+- **Internal Package Compatibility:** The Python distribution package (`incident-platform`), import path (`incident_platform`), database schemas, API routes (`/api/v1/*`), environment variable names, and Prometheus metric identifiers (`incident_*`) remain unchanged to preserve compatibility and audit continuity.
+
+> **Historical Working Name Note:** During Stage 0–9 development and pre-release audits (`docs/audit/*`, `OPSWEFT_FINALIZATION_REPORT.md`, `FINAL_BUILD_REPORT.md`), the intermediate working identity **OpsWeft** was used before adopting **Korrelate 2.0** (`v1.0.0` release identity). Historical audit records retain the working name verbatim for provenance integrity.
 
 ---
 
 ## 2. Positioning & Engineering Voice
 
-OpsWeft connects infrastructure observability, evidence-grounded AI synthesis, deterministic safety gates, bound operator approvals, allowlisted Ansible automation, and consecutive-poll recovery verification inside one auditable operational lifecycle.
+Korrelate 2.0 connects infrastructure observability, evidence-grounded AI synthesis, deterministic safety gates, RBAC-scoped bound operator approvals, allowlisted Ansible automation, and consecutive-poll recovery verification inside one auditable operational lifecycle.
 
 ### Copywriting Rules
 - Emphasize reliability, deterministic authority, observability provenance, operator control, and verified recovery.
-- Avoid generic AI-startup hype, claims of unsupervised autonomous production readiness, or unsupported ML superiority claims.
+- Make the dual upstream heritage clear while highlighting that experimental DQN stays shadow-only (`disabled` by default).
+- Avoid generic AI-startup hype, unverified cloud-production claims, or unsupported ML superiority claims.
 - Keep **Alert Severity** (`critical`, `warning`, `info`) strictly distinct from **AI Investigation Confidence** (`high`, `medium`, `low`).
 
 ---
@@ -41,15 +45,5 @@ Minimalist dark-neutral visual language designed for clarity in SRE tools, markd
 
 ## 4. Brand Assets
 
-- [logo.svg](./logo.svg): Horizontal vector lockup (`360x72`) embedding the OpsWeft weave emblem, ASCII wordmark, and tagline on `#0F172A` so it stays crisp across both light and dark GitHub README themes.
-- [icon.svg](./icon.svg): Square `64x64` vector mark showing orthogonal signal/infrastructure weft lines anchored by a `#0EA5E9` verification checkmark node. Works cleanly in monochrome (`currentColor` / `#0F172A` + `#F8FAFC`).
-
----
-
-## 5. Namespace Availability Check (2026-12-09, Read-Only)
-
-Verified non-destructively via HTTP `HEAD`/GET and DNS checks (zero domains registered, zero repositories or packages published):
-- `https://github.com/gshnup/opsweft` → `HTTP 404` (available)
-- `https://github.com/opsweft` → `HTTP 404` (available)
-- `https://pypi.org/pypi/opsweft/json` → `HTTP 404` (available)
-- `opsweft.dev`, `opsweft.io`, `opsweft.com` → NXDOMAIN / host unresolvable
+- [logo.svg](./logo.svg): Horizontal vector lockup (`380x72`) embedding the Korrelate 2.0 geometric weave emblem, wordmark, and tagline on `#0F172A` so it stays crisp across both light and dark GitHub README themes.
+- [icon.svg](./icon.svg): Square `64x64` vector mark showing orthogonal signal/infrastructure lines anchored by a `#0EA5E9` verification checkmark node. Works cleanly in monochrome (`currentColor` / `#0F172A` + `#F8FAFC`).

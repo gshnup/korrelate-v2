@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
 
-echo "=== OpsWeft Local Setup ==="
+echo "=== Korrelate 2.0 Local Setup ==="
 
 for cmd in docker python3; do
   if ! command -v "${cmd}" >/dev/null 2>&1; then

@@ -128,7 +128,7 @@
           decision_id: item.decision_id,
           requested_action: item.requested_action,
           target_host: item.target_host,
-          comment: "Submitted via OpsWeft Operator Console"
+          comment: "Submitted via Korrelate 2.0 Operator Console"
         }),
       });
       showBanner("Approval " + item.approval_id + " -> " + (res.status || choice), false);
@@ -335,7 +335,7 @@
       renderApprovals(approvals.items || []);
       renderIncidents(incidents.items || []);
       refreshBtn.disabled = false;
-      showBanner("Connected to OpsWeft control plane (" + overview.version + ")", false);
+      showBanner("Connected to Korrelate 2.0 control plane (" + overview.version + ")", false);
       if (selectedIncidentId) {
         await loadIncidentDetail(selectedIncidentId);
       }

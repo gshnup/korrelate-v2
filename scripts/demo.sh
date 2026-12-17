@@ -12,7 +12,7 @@ if [[ ! -f .env || ! -f .secrets/operator_tokens.json ]]; then
   "${SCRIPT_DIR}/setup.sh"
 fi
 
-echo "=== OpsWeft Reproducible Local Demo (DRY_RUN=true) ==="
+echo "=== Korrelate 2.0 Reproducible Local Demo (DRY_RUN=true) ==="
 docker compose --env-file .env -f infra/docker-compose.yml up -d --build
 
 PY_BIN="$(command -v python3 || command -v python)"

@@ -80,7 +80,7 @@ variable "rds_engine_version" {
 
 variable "rds_instance_class" {
   type        = string
-  description = "RDS instance size for OpsWeft durable metadata & job queues."
+  description = "RDS instance size for Korrelate 2.0 durable metadata & job queues."
   default     = "db.t4g.small"
 }
 

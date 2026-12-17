@@ -1,18 +1,18 @@
-# OpsWeft Engineering Study Guide & DevOps Learning Path
+# Korrelate 2.0 Engineering Study Guide & DevOps Learning Path
 
-Designed for a Computer Science graduate transitioning into DevOps / Site Reliability Engineering (SRE). This document maps computer science fundamentals directly to every production-inspired engineering pattern inside **OpsWeft** (`C:\devops-flagship-audit\incident-platform`), preparing a clean structural source for a post-audit engineering handbook.
+Designed for a Computer Science graduate transitioning into DevOps / Site Reliability Engineering (SRE). This document maps computer science fundamentals directly to every production-inspired engineering pattern inside **Korrelate 2.0** (`github.com/gshnup/korrelate-v2`, internal package `incident_platform`), preparing a clean structural source for a post-release engineering handbook.
 
 ---
 
-## 1. What OpsWeft Does & Why Every Layer Exists
+## 1. What Korrelate 2.0 Does & Why Every Layer Exists
 
-OpsWeft implements a closed-loop **Incident Intelligence & Verified Remediation** lifecycle:
+Korrelate 2.0 implements a closed-loop **Incident Intelligence & Verified Remediation** lifecycle:
 
-`OBSERVE -> DETECT -> CORRELATE -> INVESTIGATE -> DECIDE -> APPROVE -> REMEDIATE -> VERIFY -> REPORT`
+`OBSERVE -> DETECT -> CORRELATE -> INVESTIGATE -> DECIDE -> APPROVE -> REMEDIATE -> VERIFY -> AUDIT`
 
 Each layer exists to eliminate a concrete operational failure mode identified in the two original baseline repositories (`korrelate` and `autonomous-incident-remediation-loop`):
 
-| Failure Mode in Naive Automation | OpsWeft Solution | Key Code / Config |
+| Failure Mode in Naive Automation | Korrelate 2.0 Solution | Key Code / Config |
 |---|---|---|
 | Lost alerts if API restarts after returning `200`/`202` | Write-ahead SQLite WAL transaction *before* HTTP `202` | `ingestion/routes.py`, `storage/sqlite.py` |
 | Missing metrics coerced to `0.0` trigger false restarts | Explicit `OK` / `EMPTY` / `UNAVAILABLE` / `NOT_CONFIGURED` (`is_unknown=True`) | `collectors/prometheus.py`, `decision/policy.py` |

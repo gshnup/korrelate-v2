@@ -1,4 +1,4 @@
-# OpsWeft Production Operations Runbook & SLOs
+# Korrelate 2.0 Production Operations Runbook & SLOs
 
 *(For local developer Compose commands see [runbook.md](./runbook.md). For database backup/restore drills see [BACKUP_RESTORE.md](./BACKUP_RESTORE.md).)*
 
@@ -69,7 +69,7 @@
 - **Alert:** `OpsWeftDependencyUnavailable` (`incident_dependency_up{dependency=~"prometheus|database"} == 0`) — `severity: warning`
 - **Impact:** If Prometheus/Blackbox telemetry is unreachable (`CollectionStatus.UNAVAILABLE`), deterministic policy fails closed (`BLOCK_UNKNOWN_TELEMETRY_*`) and suppresses all automated remediation.
 - **Triage & Mitigation:**
-  1. Verify Prometheus (`/api/v1/status/runtimeinfo`) and Loki (`/ready`) reachability and DNS resolution (`kube-dns`) from inside the OpsWeft namespace.
+  1. Verify Prometheus (`/api/v1/status/runtimeinfo`) and Loki (`/ready`) reachability and DNS resolution (`kube-dns`) from inside the Korrelate 2.0 namespace.
   2. Confirm `NetworkPolicy` egress allows TCP `9090` (Prometheus) and `3100` (Loki) to the monitoring namespace.
 
 ---
@@ -100,6 +100,6 @@ curl -sS https://<opsweft-host>/api/v1/system/audit-verify \
 
 ## 4. Log & Metric Cardinality Guardrails
 
-- **Bounded Prometheus Labels:** Every OpsWeft metric uses strictly bounded enums/low-cardinality labels (`status`, `severity`, `service`, `action`, `mode`, `outcome`, `dependency`). Dynamic `incident_id`, host IPs, or arbitrary alert labels are **excluded** from Prometheus time-series labels (they live in PostgreSQL/SQLite and structured JSON logs).
+- **Bounded Prometheus Labels:** Every Korrelate 2.0 metric uses strictly bounded enums/low-cardinality labels (`status`, `severity`, `service`, `action`, `mode`, `outcome`, `dependency`). Dynamic `incident_id`, host IPs, or arbitrary alert labels are **excluded** from Prometheus time-series labels (they live in PostgreSQL/SQLite and structured JSON logs).
 - **Loki Log Retention:** `infra/loki/loki-config.yaml` configures `limits_config.retention_period: 168h` (7 days) with `compactor.retention_enabled: true`.
 - **Sensitive Data Redaction:** `SecretRedactionFilter` redacts Bearer headers, `sha256$`/`pbkdf2_sha256$` hashes, Slack webhook URLs, and Postgres credentials (`postgresql://...`) across structured JSON logs before emission.

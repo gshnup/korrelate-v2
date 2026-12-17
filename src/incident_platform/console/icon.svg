@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="opsweft-icon-title">
-  <title id="opsweft-icon-title">OpsWeft Icon</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="korrelate-icon-title">
+  <title id="korrelate-icon-title">Korrelate 2.0 Icon</title>
   <rect x="2" y="2" width="60" height="60" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
   <path d="M14 22H50M14 42H50" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M22 14V50M42 14V50" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>

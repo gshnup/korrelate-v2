@@ -1,5 +1,7 @@
 # OpsWeft GitHub Repository & Release Plan (`v0.1.0`)
 
+> **Historical Note:** This pre-publication draft was authored under the intermediate working identity **OpsWeft** (`gshnup/opsweft`, `v0.1.0` draft) and is preserved for provenance. Active release preparation for **Korrelate 2.0** (`https://github.com/gshnup/korrelate-v2`, targeting `v1.0.0`) lives in [RELEASE_v1.0.0.md](./RELEASE_v1.0.0.md).
+
 ## 1. Proposed Repository Metadata
 
 - **Suggested Repository Name:** `opsweft` (target remote: `https://github.com/gshnup/opsweft`, checked `404` on 2026-12-09)

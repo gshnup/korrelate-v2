@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
 
-echo "=== Stopping OpsWeft Compose Stack (Preserving Volumes) ==="
+echo "=== Stopping Korrelate 2.0 Compose Stack (Preserving Volumes) ==="
 if [[ -f .env ]]; then
   docker compose --env-file .env -f infra/docker-compose.yml down
 else

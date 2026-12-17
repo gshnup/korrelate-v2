@@ -86,8 +86,8 @@ def create_app(
             log_event(app_logger, "info", "Incident platform stopped cleanly")
 
     app = FastAPI(
-        title="OpsWeft — Incident Intelligence & Verified Remediation Platform",
-        description="Signals in. Verified recovery out.",
+        title="Korrelate 2.0 — Incident Intelligence & Verified Remediation Platform",
+        description="From alert to verified recovery.",
         version=__version__,
         lifespan=lifespan,
     )

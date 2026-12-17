@@ -1,13 +1,14 @@
-# OpsWeft Developer Guide
+# Korrelate 2.0 Developer Guide
 
-Guide for engineers cloning `C:\devops-flagship-audit\incident-platform` (`github.com/gshnup/opsweft`) to develop, test, extend telemetry profiles, or validate infrastructure changes safely.
+Guide for engineers cloning [`gshnup/korrelate-v2`](https://github.com/gshnup/korrelate-v2) (`src/incident_platform/`) to develop, test, extend telemetry profiles, or validate infrastructure changes safely.
 
 ---
 
 ## 1. Local Python Setup
 
 ```powershell
-cd C:\devops-flagship-audit\incident-platform
+git clone https://github.com/gshnup/korrelate-v2.git
+cd korrelate-v2
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -20,7 +21,7 @@ Run core Python quality gates:
 .\.venv\Scripts\ruff.exe check src tests ml workloads
 .\.venv\Scripts\mypy.exe src ml
 .\.venv\Scripts\pytest.exe --cov=incident_platform --cov-report=term-missing --cov-fail-under=80
-.\.venv\Scripts\pip-audit.exe --skip-editable
+.\.venv\Scripts\pip-audit.exe --no-deps --strict -r requirements-runtime.lock
 ```
 
 ---
@@ -83,4 +84,4 @@ docker compose --env-file .env.example -f infra/docker-compose.yml config -q
 .\.tools\act.exe --secret-file NUL --dryrun -P ubuntu-latest=catthehacker/ubuntu:act-latest
 ```
 
-> Note: `pip-audit --skip-editable` does not audit editable local packages or custom-index wheels such as `torch+cpu`; pair dependency audits with `trivy image --ignore-unfixed --scanners vuln` against built container images. Pass `--secret-file NUL` (Windows) or `--secret-file /dev/null` (Linux/WSL) to `act` because `.secrets/` is a local secret directory, not a dotenv file.
+> Note: `pip-audit --no-deps --strict -r requirements-runtime.lock` audits the runtime lockfile, while CI also audits third-party wheels (including custom-index `torch+cpu`) via OSV (`--vulnerability-service osv`) alongside CycloneDX SBOM and Trivy image vulnerability scans.

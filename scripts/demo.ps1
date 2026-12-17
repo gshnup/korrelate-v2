@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts the local OpsWeft Compose stack in safe DRY_RUN=true mode and verifies an E2E incident.
+    Starts the local Korrelate 2.0 Compose stack in safe DRY_RUN=true mode and verifies an E2E incident.
 .DESCRIPTION
     Guarantees DRY_RUN=true (never executes host mutations), starts infra/docker-compose.yml,
     waits for readiness, Prometheus targets, Loki, and Grafana, triggers a controlled synthetic
@@ -18,7 +18,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $RepoRoot
 try {
-    Write-Host "=== OpsWeft Reproducible Local Demo (DRY_RUN=true) ===" -ForegroundColor Cyan
+    Write-Host "=== Korrelate 2.0 Reproducible Local Demo (DRY_RUN=true) ===" -ForegroundColor Cyan
 
     # Always force DRY_RUN=true inside the default demo script
     $env:DRY_RUN = "true"
@@ -59,9 +59,9 @@ try {
         Start-Sleep -Seconds 2
     }
     if (-not $ready) {
-        throw "Timed out waiting for OpsWeft, Loki, and Grafana readiness."
+        throw "Timed out waiting for Korrelate 2.0, Loki, and Grafana readiness."
     }
-    Write-Host "[OK] OpsWeft readyz: sqlite_ok=true dry_run=$($r.dry_run) grafana=ok loki=ready" -ForegroundColor Green
+    Write-Host "[OK] Korrelate 2.0 readyz: sqlite_ok=true dry_run=$($r.dry_run) grafana=ok loki=ready" -ForegroundColor Green
 
     # Check Prometheus targets
     $targetsDeadline = (Get-Date).AddSeconds(45)
@@ -107,7 +107,7 @@ try {
         $ErrorActionPreference = "Stop"
     }
 
-    Write-Host "Waiting for Prometheus alert -> Alertmanager webhook -> OpsWeft correlation..." -ForegroundColor Cyan
+    Write-Host "Waiting for Prometheus alert -> Alertmanager webhook -> Korrelate 2.0 correlation..." -ForegroundColor Cyan
     $incDeadline = (Get-Date).AddSeconds(120)
     $targetIncidentId = $null
     while ((Get-Date) -lt $incDeadline) {
@@ -151,7 +151,7 @@ try {
     $dec = $detail.decisions | Select-Object -Last 1
 
     Write-Host ""
-    Write-Host "=== OpsWeft Incident Lifecycle Result ===" -ForegroundColor Green
+    Write-Host "=== Korrelate 2.0 Incident Lifecycle Result ===" -ForegroundColor Green
     Write-Host ("  Incident ID      : {0}" -f $inc.incident_id)
     Write-Host ("  Alert / Service  : {0} ({1} / {2})" -f $inc.alertname, $inc.service, $inc.instance)
     Write-Host ("  Lifecycle Status : {0}" -f $inc.status)

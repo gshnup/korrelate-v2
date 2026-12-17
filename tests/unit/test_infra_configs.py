@@ -50,7 +50,7 @@ def test_grafana_dashboard_matches_datasource_uid_and_platform_metrics() -> None
         REPO_ROOT / "src" / "incident_platform" / "observability" / "metrics.py"
     ).read_text(encoding="utf-8")
 
-    assert "OpsWeft" in dashboard["title"]
+    assert "Korrelate 2.0" in dashboard["title"]
     assert len(dashboard["panels"]) == 6
     metrics_seen: set[str] = set()
     for panel in dashboard["panels"]:

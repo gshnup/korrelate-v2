@@ -1,4 +1,4 @@
-# Production Kubernetes / Amazon EKS deployment profile for OpsWeft.
+# Production Kubernetes / Amazon EKS deployment profile for Korrelate 2.0.
 # Database Topology: External Managed Multi-AZ PostgreSQL (e.g., AWS RDS via `infra/terraform/rds.tf`
 # with synchronous standby replication, automatic failover, and enforced TLS). The embedded chart
 # `postgresql` StatefulSet MUST remain disabled in production (it is single-instance non-HA).
@@ -13,7 +13,7 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/gshnup/opsweft
+  repository: ghcr.io/gshnup/korrelate-v2
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 

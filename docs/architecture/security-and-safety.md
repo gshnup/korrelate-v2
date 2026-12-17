@@ -1,6 +1,6 @@
-# OpsWeft Security & Safety Architecture
+# Korrelate 2.0 Security & Safety Architecture
 
-Every integration point from the baseline Korrelate and Autonomous Incident Remediation Loop audit was redesigned under fail-closed security controls inside `C:\devops-flagship-audit\incident-platform`.
+Every integration point from the baseline Korrelate and Autonomous Incident Remediation Loop audit was redesigned under fail-closed security controls inside `incident_platform`.
 
 ## Remediation & Safety Guardrails
 

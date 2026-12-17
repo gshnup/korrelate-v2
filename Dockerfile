@@ -1,4 +1,4 @@
-# Multi-stage, non-root runtime image for OpsWeft (package: incident_platform)
+# Multi-stage, non-root runtime image for Korrelate 2.0 (package: incident_platform)
 FROM python:3.12-slim AS builder
 
 WORKDIR /build
@@ -65,9 +65,9 @@ ENV PATH="/opt/venv/bin:$PATH" \
     SQLITE_DB_PATH="/data/incident_platform.db" \
     BACKUP_DIR="/backups"
 
-LABEL org.opencontainers.image.title="OpsWeft" \
-      org.opencontainers.image.description="OpsWeft — Incident Intelligence & Verified Remediation Platform" \
-      org.opencontainers.image.source="https://github.com/gshnup/opsweft" \
+LABEL org.opencontainers.image.title="Korrelate 2.0" \
+      org.opencontainers.image.description="Korrelate 2.0 — Incident Intelligence & Verified Remediation Platform" \
+      org.opencontainers.image.source="https://github.com/gshnup/korrelate-v2" \
       org.opencontainers.image.licenses="MIT"
 
 USER appuser

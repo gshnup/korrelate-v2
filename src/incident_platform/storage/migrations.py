@@ -597,7 +597,7 @@ def get_postgres_applied_migrations(conn: Any) -> list[str]:
 
 
 def _cli() -> int:
-    parser = argparse.ArgumentParser(description="OpsWeft schema migration manager")
+    parser = argparse.ArgumentParser(description="Korrelate 2.0 schema migration manager")
     parser.add_argument("action", choices=["status", "migrate", "rollback"])
     parser.add_argument("--backend", choices=["sqlite", "postgres"], default=None)
     parser.add_argument("--sqlite-path", type=Path, default=None)

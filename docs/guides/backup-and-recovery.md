@@ -1,4 +1,4 @@
-# OpsWeft Backup, Recovery & Circuit Breaker Runbook
+# Korrelate 2.0 Backup, Recovery & Circuit Breaker Runbook
 
 *(See [docs/operations/runbook.md](../operations/runbook.md) for the consolidated operational command reference.)*
 

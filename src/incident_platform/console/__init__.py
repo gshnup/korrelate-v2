@@ -1,4 +1,4 @@
-"""Packaged static assets for the OpsWeft minimal operator console."""
+"""Packaged static assets for the Korrelate 2.0 minimal operator console."""
 
 from __future__ import annotations
 

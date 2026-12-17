@@ -240,9 +240,9 @@ def build_router() -> APIRouter:
     @router.get("/")
     async def root_descriptor() -> dict[str, str]:
         return {
-            "product": "OpsWeft",
+            "product": "Korrelate 2.0",
             "descriptor": "Incident Intelligence & Verified Remediation Platform",
-            "tagline": "Signals in. Verified recovery out.",
+            "tagline": "From alert to verified recovery.",
             "version": __version__,
             "console_url": "/console",
             "docs_url": "/docs",
@@ -293,7 +293,7 @@ def build_router() -> APIRouter:
         CIRCUIT_BREAKER_OPEN.set(1 if breaker.get("open") else 0)
         backend_name = getattr(store, "backend_name", settings.STORAGE_BACKEND)
         payload = {
-            "product": "OpsWeft",
+            "product": "Korrelate 2.0",
             "status": "ready" if db_ok else "degraded",
             "storage_backend": backend_name,
             "db_ok": db_ok,
@@ -483,7 +483,7 @@ def build_router() -> APIRouter:
         ) = await store.run_read(_read_overview)
         backend_name = getattr(store, "backend_name", settings.STORAGE_BACKEND)
         return {
-            "product": "OpsWeft",
+            "product": "Korrelate 2.0",
             "version": __version__,
             "health": {
                 "storage_backend": backend_name,

@@ -1,5 +1,7 @@
 # OpsWeft — Production Readiness Gap Assessment
 
+> **Historical Identity Note:** This baseline gap assessment was authored during production-readiness engineering under the intermediate working identity **OpsWeft** prior to finalizing **Korrelate 2.0** (`https://github.com/gshnup/korrelate-v2`).
+
 **Audit / Mission Baseline:** `747f0bf` (`main`, clean working tree, zero remotes)  
 **Protected Reference Repositories Verified Untouched:** `C:\devops-flagship-audit\korrelate` (`6ae1750`), `C:\aiops-remediation-engine` (`0bca60a`, `cursor_code_truth.md` preserved), `C:\devops-flagship-audit\phase-1-blueprint\`  
 **Supersedes / Builds Upon:** `docs/audit/FINAL_QUALITY_REPORT.md` *(which approved portfolio release only with documented limitations)*  

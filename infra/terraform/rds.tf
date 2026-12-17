@@ -4,7 +4,7 @@
 
 resource "aws_db_subnet_group" "postgres" {
   name        = "${var.cluster_name}-pg-subnets"
-  description = "Private multi-AZ subnet group for OpsWeft production PostgreSQL"
+  description = "Private multi-AZ subnet group for Korrelate 2.0 production PostgreSQL"
   subnet_ids  = aws_subnet.private[*].id
 
   tags = {
@@ -42,7 +42,7 @@ resource "aws_security_group" "postgres" {
 resource "aws_db_parameter_group" "postgres16" {
   name        = "${var.cluster_name}-pg16-params"
   family      = "postgres16"
-  description = "OpsWeft PostgreSQL 16 TLS enforcement parameters"
+  description = "Korrelate 2.0 PostgreSQL 16 TLS enforcement parameters"
 
   parameter {
     name  = "rds.force_ssl"

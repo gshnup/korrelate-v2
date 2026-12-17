@@ -1,4 +1,4 @@
-# OpsWeft HTTP API Reference
+# Korrelate 2.0 HTTP API Reference
 
 FastAPI serves live OpenAPI documentation at `/docs`, `/redoc`, and `/openapi.json` when running locally.
 
@@ -6,7 +6,7 @@ FastAPI serves live OpenAPI documentation at `/docs`, `/redoc`, and `/openapi.js
 
 | Method & Path | Auth Scope | Success Status | Description |
 |---|---|---|---|
-| `GET /` | Public | `200 OK` | Returns OpsWeft service identity descriptor (`product`, `tagline`, `version`, links to `/console`, `/docs`, `/readyz`, `/metrics`). |
+| `GET /` | Public | `200 OK` | Returns Korrelate 2.0 service identity descriptor (`product`, `tagline`, `version`, links to `/console`, `/docs`, `/readyz`, `/metrics`). |
 | `GET /console` | Public shell (API calls require Operator Bearer token) | `200 OK` | Serves minimal static CSP-restricted Operator Console HTML; zero incident/secret data is embedded server-side. |
 | `GET /console/assets/{name}` | Public static | `200 OK` / `404` | Serves allowlisted console assets (`console.css`, `console.js`, `icon.svg`). |
 | `GET /healthz` | Public | `200 OK` | Lightweight container/pod liveness probe (`{"status": "ok"}`). |

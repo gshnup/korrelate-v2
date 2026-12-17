@@ -1,4 +1,4 @@
-# OpsWeft Backup, Restore & Disaster Recovery Guide
+# Korrelate 2.0 Backup, Restore & Disaster Recovery Guide
 
 *(See [docs/guides/backup-and-recovery.md](../guides/backup-and-recovery.md) for quick local Compose SQLite snippet reference.)*
 
@@ -48,7 +48,7 @@ Every backup validates `verify_audit_chain()` **before** finishing and records a
 **Always pause worker Pods or stop the application writers before executing a destructive database restore** so in-flight writes do not interleave with restoration.
 
 ```bash
-# 1. Scale down OpsWeft Deployment during restore (Kubernetes production)
+# 1. Scale down Korrelate 2.0 Deployment during restore (Kubernetes production)
 kubectl -n incident-platform scale deployment/opsweft-incident-platform --replicas=0
 
 # 2. Restore PostgreSQL snapshot with strict SHA-256 digest verification

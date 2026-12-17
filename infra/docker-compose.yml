@@ -1,4 +1,4 @@
-# OpsWeft — Incident Intelligence & Verified Remediation Platform (Local Docker Compose Stack)
+# Korrelate 2.0 — Incident Intelligence & Verified Remediation Platform (Local Docker Compose Stack)
 services:
   incident-platform:
     build:
@@ -7,8 +7,8 @@ services:
     container_name: incident-platform
     restart: unless-stopped
     labels:
-      com.opsweft.product: "OpsWeft"
-      com.opsweft.component: "control-plane"
+      com.korrelate.product: "Korrelate 2.0"
+      com.korrelate.component: "control-plane"
     env_file:
       - path: ../.env
         required: false

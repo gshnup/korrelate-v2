@@ -1,4 +1,4 @@
-OpsWeft (chart: {{ include "incident-platform.chart" . }}) deployed in namespace {{ include "incident-platform.namespace" . }}.
+Korrelate 2.0 (chart: {{ include "incident-platform.chart" . }}) deployed in namespace {{ include "incident-platform.namespace" . }}.
 
 1. Check pod readiness:
    kubectl -n {{ include "incident-platform.namespace" . }} get pods

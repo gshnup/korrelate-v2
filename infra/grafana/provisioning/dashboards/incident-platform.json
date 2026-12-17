@@ -111,7 +111,7 @@
   "refresh": "10s",
   "schemaVersion": 39,
   "style": "dark",
-  "title": "OpsWeft — Incident Intelligence & Verification Overview",
+  "title": "Korrelate 2.0 — Incident Intelligence & Verification Overview",
   "uid": "incident-platform-ops",
   "version": 2
 }

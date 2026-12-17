@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Gracefully stops the local OpsWeft Compose stack while preserving persistent volumes.
+    Gracefully stops the local Korrelate 2.0 Compose stack while preserving persistent volumes.
 .DESCRIPTION
     Executes 'docker compose down' (NEVER 'down -v') so SQLite incident data, Prometheus TSDB,
     Loki logs, and Grafana state volumes remain preserved across restarts.
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $RepoRoot
 try {
-    Write-Host "=== Stopping OpsWeft Compose Stack (Preserving Volumes) ===" -ForegroundColor Cyan
+    Write-Host "=== Stopping Korrelate 2.0 Compose Stack (Preserving Volumes) ===" -ForegroundColor Cyan
 
     $ErrorActionPreference = "Continue"
     if (Test-Path (Join-Path $RepoRoot ".env")) {

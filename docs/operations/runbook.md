@@ -1,6 +1,6 @@
-# OpsWeft Operational Runbook & Command Reference
+# Korrelate 2.0 Operational Runbook & Command Reference
 
-Authoritative operational reference for starting, inspecting, approving, backing up, and troubleshooting OpsWeft from `C:\devops-flagship-audit\incident-platform`.
+Authoritative operational reference for starting, inspecting, approving, backing up, and troubleshooting Korrelate 2.0 from a cloned `korrelate-v2` repository root.
 
 ---
 
@@ -8,7 +8,8 @@ Authoritative operational reference for starting, inspecting, approving, backing
 
 ### Windows 11 PowerShell (Primary Supported Local Workflow)
 ```powershell
-cd C:\devops-flagship-audit\incident-platform
+git clone https://github.com/gshnup/korrelate-v2.git
+cd korrelate-v2
 
 # 1. Initialize .env and generate local non-empty tokens safely (idempotent)
 .\scripts\setup.ps1
@@ -22,7 +23,8 @@ cd C:\devops-flagship-audit\incident-platform
 
 ### Linux / WSL2 Bash
 ```bash
-cd /mnt/c/devops-flagship-audit/incident-platform
+git clone https://github.com/gshnup/korrelate-v2.git
+cd korrelate-v2
 ./scripts/setup.sh
 ./scripts/demo.sh
 ./scripts/stop.sh
@@ -33,7 +35,7 @@ cd /mnt/c/devops-flagship-audit/incident-platform
 |---|---|---|---|
 | **Operator Console** | `http://localhost:8000/console` | Operator Bearer Token (entered in-memory) | Inspect active incidents, pending approvals, telemetry, AI synthesis, decisions, executions, verification, and audit chain |
 | **OpenAPI Swagger UI** | `http://localhost:8000/docs` | Operator token via Authorize button | Interactive API schema & manual endpoint invocation |
-| **Grafana Dashboard** | `http://localhost:3000/d/incident-platform-ops` | Grafana Admin (`GF_SECURITY_ADMIN_PASSWORD` in `.env`) | Six-panel OpsWeft operational dashboard & Loki LogQL Explore |
+| **Grafana Dashboard** | `http://localhost:3000/d/incident-platform-ops` | Grafana Admin (`GF_SECURITY_ADMIN_PASSWORD` in `.env`) | Six-panel Korrelate 2.0 operational dashboard & Loki LogQL Explore |
 | **Prometheus UI** | `http://localhost:9090` | None (local dev) | Scrape targets (`/targets`) and alert rules (`/alerts`) |
 | **Alertmanager UI** | `http://localhost:9093` | None (local dev) | Firing/inhibited alerts and receiver groups |
 | **Health & Readiness** | `http://localhost:8000/readyz` | Public | SQLite status, feature flags, circuit breaker state, queue depths |
@@ -94,7 +96,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/v1/system/circuit-
 
 ## 5. Online SQLite Backup, Audit Verification & Retention
 
-Because OpsWeft uses SQLite WAL mode, never copy `.db` directly while running without `.backup()`:
+Because Korrelate 2.0 uses SQLite WAL mode in local Compose, never copy `.db` directly while running without `.backup()`:
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from pathlib import Path; from incident_platform.storage.sqlite import SQLiteStore; s=SQLiteStore(Path('./data/incident_platform.db')); s.initialize(); s.backup_to(Path('./data/backup_incident.db')); assert s.verify_audit_chain(); print('Backup OK & hash-chain verified'); s.close()"

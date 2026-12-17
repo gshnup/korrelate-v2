@@ -1,4 +1,4 @@
-"""Prometheus self-instrumentation metrics for OpsWeft platform and worker SLOs."""
+"""Prometheus self-instrumentation metrics for Korrelate 2.0 platform and worker SLOs."""
 
 from __future__ import annotations
 

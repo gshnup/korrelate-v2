@@ -3,7 +3,7 @@
 ## 1. Credential Hygiene & Legacy Notice
 
 - This repository contains **zero committed secrets** and excludes `.env`, `.secrets/`, private SSH keys, kubeconfig files, and SQLite state files via `.gitignore`.
-- **Notice on Legacy Baseline Asset:** The upstream historical repository `korrelate` (`6ae1750`) contains a screenshot exposing an inactive/legacy Slack Incoming Webhook URL. That URL is **strictly excluded** from OpsWeft and must never be reused. Live Slack delivery defaults to `SLACK_ENABLED=false` (recording safe console fallback events).
+- **Notice on Legacy Baseline Asset:** The upstream historical repository `korrelate` (`6ae1750`) contains a screenshot exposing an inactive/legacy Slack Incoming Webhook URL. That URL is **strictly excluded** from Korrelate 2.0 and must never be reused. Live Slack delivery defaults to `SLACK_ENABLED=false` (recording safe console fallback events).
 
 ## 2. Authentication, RBAC Identity & Token Lifecycle
 

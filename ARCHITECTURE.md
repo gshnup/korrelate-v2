@@ -1,9 +1,10 @@
-# OpsWeft Architecture Reference
+# Korrelate 2.0 Architecture Reference
 
-**OpsWeft** — *Incident Intelligence & Verified Remediation Platform*
-**Tagline:** *Signals in. Verified recovery out.*
+**Korrelate 2.0** — *Incident Intelligence & Verified Remediation Platform*
 
-OpsWeft unifies observability ingestion, telemetry correlation, prompt-delimited local AI diagnosis, deterministic safety policy enforcement, bound single-use operator approvals, allowlisted Ansible automation, consecutive-poll recovery verification, and hash-chained audit logging inside a modular FastAPI control plane (`src/incident_platform/`).
+**Tagline:** *From alert to verified recovery.*
+
+Korrelate 2.0 unifies [`gshnup/korrelate`](https://github.com/gshnup/korrelate) and [`gshnup/autonomous-incident-remediation-loop`](https://github.com/gshnup/autonomous-incident-remediation-loop) into a modular FastAPI control plane (`src/incident_platform/`) connecting observability ingestion, telemetry correlation, prompt-delimited local AI diagnosis, deterministic safety policy enforcement, bound single-use operator approvals, allowlisted Ansible automation, consecutive-poll recovery verification, and hash-chained audit logging.
 
 ---
 
@@ -18,7 +19,7 @@ flowchart LR
     DEC --> APP["6. APPROVE - Scoped Single-Use Decision"]
     APP --> REM["7. REMEDIATE - Allowlisted DryRun or Ansible"]
     REM --> VER["8. VERIFY - Consecutive Health Polls"]
-    VER --> REP["9. REPORT - Slack Block Kit and Audit Chain"]
+    VER --> AUD["9. AUDIT - Slack Fallback and Audit Chain"]
 ```
 
 ---

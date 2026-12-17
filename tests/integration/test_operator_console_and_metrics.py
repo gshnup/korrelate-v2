@@ -1,4 +1,4 @@
-"""Integration tests for OpsWeft operator console, approval listing, and store-backed gauges."""
+"""Integration tests for Korrelate 2.0 console, approvals, and store-backed gauges."""
 
 from __future__ import annotations
 
@@ -70,12 +70,12 @@ def test_operator_console_approvals_overview_and_metrics_sync(tmp_path: Path) ->
     with TestClient(app) as client:
         root = client.get("/")
         assert root.status_code == 200
-        assert root.json()["product"] == "OpsWeft"
+        assert root.json()["product"] == "Korrelate 2.0"
         assert root.json()["console_url"] == "/console"
 
         html = client.get("/console")
         assert html.status_code == 200
-        assert "OpsWeft Operator Console" in html.text
+        assert "Korrelate 2.0 Operator Console" in html.text
         assert "Content-Security-Policy" in html.headers
         assert "script-src 'self'" in html.headers["Content-Security-Policy"]
         assert "frame-ancestors 'none'" in html.headers["Content-Security-Policy"]
@@ -143,7 +143,7 @@ def test_operator_console_approvals_overview_and_metrics_sync(tmp_path: Path) ->
         ov = client.get("/api/v1/system/overview", headers=op)
         assert ov.status_code == 200
         ov_data = ov.json()
-        assert ov_data["product"] == "OpsWeft"
+        assert ov_data["product"] == "Korrelate 2.0"
         assert ov_data["health"]["sqlite_ok"] is True
         assert ov_data["health"]["audit_chain_valid"] is True
         assert ov_data["pending_approvals_count"] == 1

@@ -1,4 +1,4 @@
-# OpsWeft Troubleshooting Guide
+# Korrelate 2.0 Troubleshooting Guide
 
 *(See also [docs/operations/runbook.md](../operations/runbook.md) for backup, approval, and recovery procedures.)*
 

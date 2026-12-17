@@ -1,6 +1,6 @@
-# OpsWeft Feature & Integration Status Matrix
+# Korrelate 2.0 Feature & Integration Status Matrix
 
-Every capability in OpsWeft is classified strictly from direct observed execution evidence on this workstation and CI containers.
+Every capability in Korrelate 2.0 is classified strictly from direct observed execution evidence on local containers and GitHub Actions CI. *(Historical audit reports retain intermediate working identity **OpsWeft** for provenance.)*
 
 ## Classification Legend
 

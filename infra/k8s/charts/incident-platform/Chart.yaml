@@ -1,7 +1,7 @@
 apiVersion: v2
 name: incident-platform
-description: OpsWeft — Incident Intelligence & Verified Remediation Platform
-home: https://github.com/gshnup/opsweft
+description: Korrelate 2.0 — Incident Intelligence & Verified Remediation Platform
+home: https://github.com/gshnup/korrelate-v2
 type: application
 version: 0.1.0
 appVersion: "0.1.0"

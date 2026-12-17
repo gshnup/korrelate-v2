@@ -1,8 +1,8 @@
-# OpsWeft Architecture Overview
+# Korrelate 2.0 Architecture Overview
 
 ## End-to-End Operational Lifecycle
 
-OpsWeft implements a deterministic, crash-recoverable incident pipeline across clear module boundaries inside `src/incident_platform/`:
+Korrelate 2.0 implements a deterministic, crash-recoverable incident pipeline across clear module boundaries inside `src/incident_platform/`:
 
 ```mermaid
 stateDiagram-v2
