@@ -8,7 +8,7 @@
 
 **Live Public Demo:** https://korrelate-v2.onrender.com ([`/console`](https://korrelate-v2.onrender.com/console))
 
-**Target Release Tag:** `v1.0.0` *(ready after final release-doc CI check passes)*
+**Release Tag:** [`v1.0.0`](https://github.com/gshnup/korrelate-v2/releases/tag/v1.0.0) *(annotated tag targeting `78d39e835136b0e0edc2bc87fe62ca653a7a936e`, published `2026-12-17`)*
 
 *(Note: The earlier draft [RELEASE_v0.1.0.md](./RELEASE_v0.1.0.md) documents pre-rename working-title planning under `opsweft` and is retained for provenance.)*
 
@@ -34,7 +34,7 @@
 - [x] Neon PostgreSQL `16.16` Free (`korrelate-v2-portfolio`, `orange-snow-59330253`, `aws-ap-southeast-1`, database `korrelate`) provisioned with least-privilege runtime role `korrelate_runtime` (`NOSUPERUSER NOCREATEDB NOCREATEROLE`, zero schema `CREATE`), `001`/`002` migrations, and `sslmode=verify-full` + `channel_binding=require`
 - [x] External HTTPS verification passed (`TLSv1.3`, `/healthz`, `/readyz`, `/console` memory-only auth with zero console errors, `viewer`/`operator`/`admin` RBAC boundaries, HSTS/CSP/`X-Frame-Options: DENY`, disabled `/api/v1/test/simulate` & arbitrary CORS)
 - [x] Synthetic incident lifecycle & restart durability verified (`inc-9b18edd0cdf7` ingestion, duplicate alert deduplication `alert_events=2`, `DisabledInvestigator` `DISABLED` status, fail-closed `PolicyEngine` `ESCALATE_HUMAN`, hash-chained audit verification `audit_chain_valid: true`, preserved across controlled Render deploy/restart `dep-dchvvd59fdbs73e45um0`, `$0.00` monthly cost)
-- [ ] Final annotated tag `v1.0.0` push & GitHub Release publication via [release.yml](../../.github/workflows/release.yml) *(executed once final docs commit passes hosted CI)*
+- [x] Final annotated tag `v1.0.0` push & GitHub Release publication via [release.yml](../../.github/workflows/release.yml) ([run `50092150550`](https://github.com/gshnup/korrelate-v2/actions/runs/50092150550), [Release `v1.0.0`](https://github.com/gshnup/korrelate-v2/releases/tag/v1.0.0) with `korrelate-v2-container-image.tar.gz`, `incident-platform-0.1.0.tgz`, `korrelate-v2-image-sbom.cdx.json`, `SHA256SUMS.txt`, and Sigstore build provenance)
 
 ### Remaining Intentional Portfolio Limitations
 
