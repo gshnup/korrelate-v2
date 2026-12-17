@@ -127,6 +127,7 @@ Korrelate 2.0 separates **locally / CI-verified capabilities** from **not-yet-de
 
 | Area | Honest Status | Verification Summary |
 |---|---|---|
+| **Public HTTPS Portfolio Deployment (Render Free + Neon Free)** | **VERIFIED LIVE** *(Singapore, \$0/mo)* | [`https://korrelate-v2.onrender.com`](https://korrelate-v2.onrender.com) ([`/console`](https://korrelate-v2.onrender.com/console), [`/readyz`](https://korrelate-v2.onrender.com/readyz)): TLS 1.3, RBAC (`viewer`/`operator`/`admin`), `korrelate_runtime` least-privilege Neon PostgreSQL `16.16`, Alertmanager dedup, `DRY_RUN=true`, `LLM_PROVIDER=disabled`, SHA-256 audit chain verified |
 | **Control Plane, SQLite WAL & PostgreSQL `SKIP LOCKED`, Policy & Verifier** | **VERIFIED LIVE / CI** | Multi-service Compose stack, PostgreSQL 16 integration + migration + backup/restore drills verified in pytest and hosted GitHub Actions CI |
 | **Hosted GitHub Actions CI & Release Packaging (`.github/workflows/ci.yml`, `release.yml`)** | **VERIFIED ON GITHUB** | Public repo `gshnup/korrelate-v2`; hosted `ruff`, `mypy`, `pytest` + Postgres + coverage, `pip-audit`/OSV, Helm/Compose/Terraform/Trivy IaC & image scans, and SBOM/provenance bundling passed |
 | **Local Compose + WSL2 Ollama (`mistral:7b`) & Grafana Alloy Stack** | **VERIFIED LIVE** *(Local)* | Non-blocking webhooks, CPU `mistral:7b` investigations (`~152–244s`), mid-flight restart lease recovery, isolated SSH Ansible container restart, live UI captures |
@@ -135,7 +136,12 @@ Korrelate 2.0 separates **locally / CI-verified capabilities** from **not-yet-de
 | **Slack Lifecycle Notifications (`SLACK_ENABLED=false`)** | **CREDENTIAL GATED / VERIFIED WITH MOCKS** | All 7 Block Kit lifecycle events, `429 Retry-After` retries, `404` fail-fast, and URL scrubbing tested via mocks/loopback; live Slack remains disabled until a new webhook is configured |
 | **Vagrant 3-Node Topology (`infra/vagrant/`)** | **BLOCKED** *(Live VM Boot)* / **VALIDATED** *(Configs)* | `ruby -c`, `ansible-playbook --syntax-check`, `promtool`, `amtool`, and `yamllint` pass; live `vagrant up` blocked on host lacking Windows `vagrant.exe` & working `WSLInterop` |
 
-See [docs/architecture/feature-status-matrix.md](docs/architecture/feature-status-matrix.md) for the complete breakdown.
+### Public Portfolio Deployment Behaviour & Limitations (`$0/month`)
+
+- **Cold-Start Behaviour (Render Free + Neon Free):** The Render Free Web Service sleeps automatically after **15 minutes without inbound HTTP traffic**; the first request after idle takes roughly **10–30 seconds** while the container starts, paired with up to **~1–2 seconds** if the Neon Free compute (`scale-to-zero` after 5 minutes idle) also wakes (`POSTGRES_CONNECT_TIMEOUT_SECONDS=15`).
+- **Scope Exclusions on Free Tier:** To operate safely within `$0/month` (`512 MB` RAM / `150m` CPU) with zero external infrastructure mutation, the public Render deployment runs with `LLM_PROVIDER=disabled`, `DQN_MODE=disabled`, `DRY_RUN=true`, `AUTO_REMEDIATE=false`, `SLACK_ENABLED=false`, and `ENABLE_TEST_ENDPOINT=false`, omitting local Ollama `mistral:7b`, PyTorch DQN weights, live Ansible SSH targets, and AWS EKS/RDS provisioning. Telemetry is unreachable from the isolated Render container so `PolicyEngine` fails closed (`ESCALATE_HUMAN`), while the full stack runs locally via Docker Compose or `kind`.
+
+See [docs/architecture/feature-status-matrix.md](docs/architecture/feature-status-matrix.md) and [docs/guides/portfolio-deployment.md](docs/guides/portfolio-deployment.md) for the complete breakdown.
 
 ---
 
