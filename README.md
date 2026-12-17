@@ -27,6 +27,20 @@ flowchart LR
 
 ---
 
+## Live Public Portfolio Demo (Free $0/month Restricted Deployment)
+
+| Endpoint | URL |
+|---|---|
+| **Live Application & Readiness** | https://korrelate-v2.onrender.com · [`/healthz`](https://korrelate-v2.onrender.com/healthz) · [`/readyz`](https://korrelate-v2.onrender.com/readyz) |
+| **Operator Console** | https://korrelate-v2.onrender.com/console *(read-only/operator memory-only bearer auth)* |
+
+- **Verified Hosting & Persistence:** Deployed via [`render.yaml`](render.yaml) on **Render Free** (Docker, Singapore) backed by **Neon PostgreSQL 16.16 Free** (`aws-ap-southeast-1`, least-privilege `korrelate_runtime` runtime role, TLS `verify-full` + `channel_binding=require`) with passing hosted CI ([`ci.yml` run `50087474755`](https://github.com/gshnup/korrelate-v2/actions/runs/50087474755) on `3d26d4c`).
+- **Synthetic Lifecycle & Restart Durability:** Verified end-to-end over HTTPS (TLSv1.3, HSTS/CSP, `viewer`/`operator`/`admin` RBAC): Alertmanager webhook ingestion -> deduplication (`inc-9b18edd0cdf7`) -> durable queue worker -> fail-closed `DisabledInvestigator` & `PolicyEngine` (`BLOCK_UNKNOWN_TELEMETRY_TARGET_UP` -> `ESCALATED`) -> SHA-256 hash-chained audit verification (`audit_chain_valid: true`) preserved across controlled Render container restart (`dep-dchvvd59fdbs73e45um0`).
+- **Cold-Start Behaviour:** Render Free sleeps after **15 minutes** without HTTP traffic (`~10–30s` wake), and Neon Free scales to zero after **5 minutes** idle (`~1–2s` DB wake). Allow `~30s` on the first request after inactivity.
+- **Hosted Scope vs. Full Local Environment:** The public demo enforces `DRY_RUN=true`, `AUTO_REMEDIATE=false`, `LLM_PROVIDER=disabled`, `DQN_MODE=disabled`, `SLACK_ENABLED=false`, and `ENABLE_TEST_ENDPOINT=false`. **Ollama/Mistral 7B**, **PyTorch DQN**, **live Slack delivery**, **real Ansible SSH remediation**, **Prometheus/Loki/Grafana**, and **AWS EKS/RDS** are **not active** in the Render deployment and remain part of the local Docker Compose, Kubernetes (`kind`), and validated Terraform workflows below.
+
+---
+
 ## Unification of Two Independent Engineering Projects
 
 Korrelate 2.0 (`github.com/gshnup/korrelate-v2`, internal Python package `incident_platform`) was engineered by unifying and hardening two standalone upstream repositories into a single coherent platform:
@@ -127,7 +141,7 @@ Korrelate 2.0 separates **locally / CI-verified capabilities** from **not-yet-de
 
 | Area | Honest Status | Verification Summary |
 |---|---|---|
-| **Public HTTPS Portfolio Deployment (Render Free + Neon Free)** | **VERIFIED LIVE** *(Singapore, \$0/mo)* | [`https://korrelate-v2.onrender.com`](https://korrelate-v2.onrender.com) ([`/console`](https://korrelate-v2.onrender.com/console), [`/readyz`](https://korrelate-v2.onrender.com/readyz)): TLS 1.3, RBAC (`viewer`/`operator`/`admin`), `korrelate_runtime` least-privilege Neon PostgreSQL `16.16`, Alertmanager dedup, `DRY_RUN=true`, `LLM_PROVIDER=disabled`, SHA-256 audit chain verified |
+| **Public HTTPS Portfolio Deployment (Render Free + Neon Free)** | **VERIFIED LIVE** *(Singapore, \$0/mo)* | [`https://korrelate-v2.onrender.com`](https://korrelate-v2.onrender.com) ([`/console`](https://korrelate-v2.onrender.com/console), [`/readyz`](https://korrelate-v2.onrender.com/readyz)): TLS 1.3, RBAC (`viewer`/`operator`/`admin`), `korrelate_runtime` least-privilege Neon PostgreSQL `16.16`, Alertmanager dedup (`inc-9b18edd0cdf7`), `DRY_RUN=true`, `LLM_PROVIDER=disabled`, SHA-256 audit chain verified across controlled restart (`dep-dchvvd59fdbs73e45um0`) |
 | **Control Plane, SQLite WAL & PostgreSQL `SKIP LOCKED`, Policy & Verifier** | **VERIFIED LIVE / CI** | Multi-service Compose stack, PostgreSQL 16 integration + migration + backup/restore drills verified in pytest and hosted GitHub Actions CI |
 | **Hosted GitHub Actions CI & Release Packaging (`.github/workflows/ci.yml`, `release.yml`)** | **VERIFIED ON GITHUB** | Public repo `gshnup/korrelate-v2`; hosted `ruff`, `mypy`, `pytest` + Postgres + coverage, `pip-audit`/OSV, Helm/Compose/Terraform/Trivy IaC & image scans, and SBOM/provenance bundling passed |
 | **Local Compose + WSL2 Ollama (`mistral:7b`) & Grafana Alloy Stack** | **VERIFIED LIVE** *(Local)* | Non-blocking webhooks, CPU `mistral:7b` investigations (`~152–244s`), mid-flight restart lease recovery, isolated SSH Ansible container restart, live UI captures |
@@ -158,7 +172,7 @@ See [docs/architecture/feature-status-matrix.md](docs/architecture/feature-statu
 - [docs/learning/LEARNING_PATH.md](docs/learning/LEARNING_PATH.md) — CS-to-DevOps study guide & SRE architectural concepts
 - [docs/guides/quickstart-compose.md](docs/guides/quickstart-compose.md) & [docs/guides/optional-k8s-vagrant-aws.md](docs/guides/optional-k8s-vagrant-aws.md)
 - [docs/api/openapi-reference.md](docs/api/openapi-reference.md) — REST endpoints & payload contracts
-- [docs/release/RELEASE_v1.0.0.md](docs/release/RELEASE_v1.0.0.md) — `v1.0.0` release preparation checklist *(targets publication after live deployment)*
+- [docs/release/RELEASE_v1.0.0.md](docs/release/RELEASE_v1.0.0.md) & [docs/release/RELEASE_NOTES_v1.0.0.md](docs/release/RELEASE_NOTES_v1.0.0.md) — `v1.0.0` release verification checklist & release notes
 - [DECISIONS.md](DECISIONS.md) · [MILESTONES.md](MILESTONES.md) · [BUILD_PROGRESS.md](BUILD_PROGRESS.md)
 
 ---

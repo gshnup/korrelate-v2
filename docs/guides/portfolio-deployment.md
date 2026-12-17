@@ -2,7 +2,7 @@
 
 This guide covers deploying **Korrelate 2.0** (`incident_platform`) publicly at **$0/month** using a single **Render Free Docker Web Service** (`singapore`) paired with an external **Neon PostgreSQL Free** database (`ap-southeast-1`, Singapore).
 
-> **Scope Distinction:** This configuration is for a reproducible **$0/month public portfolio demonstration** (`DRY_RUN=true`, `LLM_PROVIDER=disabled`, `SLACK_ENABLED=false`), **not** a production high-availability cluster. The full local observability lab (Prometheus, Alertmanager, Grafana Alloy, Loki, Grafana, WSL2 Ollama `mistral:7b`) remains available via `infra/docker-compose.yml` and local `kind`/Helm (`infra/k8s/`).
+> **Scope Distinction:** This configuration is for the **$0/month public portfolio demonstration** (`DRY_RUN=true`, `LLM_PROVIDER=disabled`, `SLACK_ENABLED=false`, verified live at [`https://korrelate-v2.onrender.com`](https://korrelate-v2.onrender.com)), **not** a production high-availability cluster. The full local observability lab (Prometheus, Alertmanager, Grafana Alloy, Loki, Grafana, WSL2 Ollama `mistral:7b`) remains available via `infra/docker-compose.yml` and local `kind`/Helm (`infra/k8s/`).
 
 ---
 
@@ -72,7 +72,7 @@ python -c "from incident_platform.security import hash_token_sha256, hash_token_
 ### Deployment Steps
 1. In the Render Dashboard, choose **New -> Blueprint** and select `gshnup/korrelate-v2` (`main`), or create a **Docker Web Service** matching `render.yaml`.
 2. When prompted for `sync: false` secrets in the Render Dashboard, set **only** these environment variables securely:
-   - `DATABASE_URL` — Neon **Pooled** PostgreSQL connection URI ending in `?sslmode=verify-full` (or `?sslmode=require`)
+   - `DATABASE_URL` — Neon **Pooled** PostgreSQL connection URI using the restricted `korrelate_runtime` role (`NOSUPERUSER NOCREATEDB NOCREATEROLE`, without `CREATE` on `public`), ending with `?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt&channel_binding=require` inside Linux containers
    - `WEBHOOK_AUTH_TOKEN` — hashed `sha256$...` digest generated in Section 3
    - `OPERATOR_TOKENS_JSON` — JSON map of hashed `pbkdf2_sha256$` / `sha256$` tokens and RBAC roles (`viewer`/`operator`/`admin`)
    - `SLACK_WEBHOOK_URL` — leave blank unless supplying a newly rotated Slack webhook with `SLACK_ENABLED=true`
