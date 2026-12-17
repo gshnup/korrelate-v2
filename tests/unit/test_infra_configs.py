@@ -78,3 +78,37 @@ def test_k8s_alert_rules_align_with_paymentservice_metrics() -> None:
     assert "PaymentServiceHighErrorRate" in rule_names
     assert "paymentservice_requests_total" in paymentservice_py
     assert "paymentservice_requests_total" in rule_names["PaymentServiceHighErrorRate"]["expr"]
+
+
+def test_render_blueprint_enforces_free_tier_and_safety_defaults() -> None:
+    blueprint_path = REPO_ROOT / "render.yaml"
+    blueprint = yaml.safe_load(blueprint_path.read_text(encoding="utf-8"))
+    assert "databases" not in blueprint
+    services = blueprint["services"]
+    assert len(services) == 1
+    svc = services[0]
+    assert svc["type"] == "web"
+    assert svc["runtime"] == "docker"
+    assert svc["plan"] == "free"
+    assert svc["region"] == "singapore"
+    assert svc["branch"] == "main"
+    assert svc["healthCheckPath"] == "/healthz"
+    assert "preDeployCommand" not in svc
+
+    env_map = {item["key"]: item for item in svc["envVars"]}
+    assert env_map["APP_ENV"]["value"] == "production"
+    assert env_map["STORAGE_BACKEND"]["value"] == "postgres"
+    assert env_map["ALLOW_SQLITE_IN_PRODUCTION"]["value"] == "false"
+    assert env_map["DRY_RUN"]["value"] == "true"
+    assert env_map["AUTO_REMEDIATE"]["value"] == "false"
+    assert env_map["SLACK_ENABLED"]["value"] == "false"
+    assert env_map["LLM_PROVIDER"]["value"] == "disabled"
+    assert env_map["DQN_MODE"]["value"] == "disabled"
+    for secret_key in (
+        "DATABASE_URL",
+        "WEBHOOK_AUTH_TOKEN",
+        "OPERATOR_TOKENS_JSON",
+        "SLACK_WEBHOOK_URL",
+    ):
+        assert env_map[secret_key].get("sync") is False
+        assert "value" not in env_map[secret_key]

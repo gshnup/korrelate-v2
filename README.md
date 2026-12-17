@@ -145,7 +145,7 @@ See [docs/architecture/feature-status-matrix.md](docs/architecture/feature-statu
 - [docs/brand/identity.md](docs/brand/identity.md) — Korrelate 2.0 product identity, attribution & visual guidelines
 - [docs/architecture/PRODUCTION_READINESS_GAP_ASSESSMENT.md](docs/architecture/PRODUCTION_READINESS_GAP_ASSESSMENT.md) — Production capability matrix & ADRs ([ADR-010..013](docs/architecture/adr/))
 - [docs/architecture/THREAT_MODEL.md](docs/architecture/THREAT_MODEL.md) · [SECURITY.md](SECURITY.md) · [docs/architecture/security-and-safety.md](docs/architecture/security-and-safety.md) — RBAC, hashed tokens, proxy/TLS controls & safety policy
-- [docs/guides/PRODUCTION_DEPLOYMENT.md](docs/guides/PRODUCTION_DEPLOYMENT.md) — Multi-AZ PostgreSQL architecture, secrets contract, Helm `values-prod.yaml` & upgrade/rollback steps
+- [docs/guides/PRODUCTION_DEPLOYMENT.md](docs/guides/PRODUCTION_DEPLOYMENT.md) · [docs/guides/portfolio-deployment.md](docs/guides/portfolio-deployment.md) — Multi-AZ PostgreSQL Kubernetes profile & \$0 Render + Neon portfolio deployment guide
 - [docs/operations/OPERATIONS_RUNBOOK.md](docs/operations/OPERATIONS_RUNBOOK.md) · [docs/operations/runbook.md](docs/operations/runbook.md) — SLOs, alert playbooks, token revocation & Day-2 operational commands
 - [docs/operations/BACKUP_RESTORE.md](docs/operations/BACKUP_RESTORE.md) · [docs/guides/backup-and-recovery.md](docs/guides/backup-and-recovery.md) — Verified PostgreSQL & SQLite online backup/restore procedures
 - [docs/development/developer-guide.md](docs/development/developer-guide.md) — Contributor onboarding, profile additions & CI gates
